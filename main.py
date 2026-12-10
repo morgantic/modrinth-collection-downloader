@@ -683,7 +683,7 @@ class Resolver:
             selected = select_version(self.project_versions(project_id), config.game_version,
                                       config.loader, data.get("project_type", "mod"), config.max_channel)
         if not selected:
-            raise ValueError("No compatible version for {}".format(project_id))
+            raise ValueError("No compatible version for {}".format(data.get("title") or project_id))
         return selected
 
     def resolve(self, roots):
