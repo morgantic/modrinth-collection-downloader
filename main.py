@@ -683,7 +683,10 @@ class Resolver:
             selected = select_version(self.project_versions(project_id), config.game_version,
                                       config.loader, data.get("project_type", "mod"), config.max_channel)
         if not selected:
-            raise ValueError("No compatible version for {}".format(data.get("title") or project_id))
+            label = data.get("title") or project_id
+            uri = f"https://modrinth.com/project/{project_id}"
+            linked_id = f"\033]8;;{uri}\033\\{label}\033]8;;\033\\"
+            raise ValueError("No compatible version for {}".format(linked_id))
         return selected
 
     def resolve(self, roots):
